@@ -1,95 +1,831 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f9f6">
-  <meta name="description" content="Wedding invitation of Shathrak and Alexie — 23 January 2027.">
-  <title>Shathrak & Alexie | Wedding Invitation</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shathrak &amp; Alexie — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
-    :root { color-scheme: light; --ink:#26352d; --sage:#e8eee8; --gold:#b69b61; }
-    * { box-sizing:border-box; }
+    :root {
+      --sage-dark: #263d30;
+      --sage: #4e6e5a;
+      --sage-mid: #7d9b87;
+      --sage-light: #bfd0c3;
+      --sage-wash: rgba(183, 204, 189, 0.28);
+      --gold: #c59d4f;
+      --gold-soft: #e2c98d;
+      --white: #ffffff;
+      --paper: #fdfdfc;
+      --text: #2a332e;
+      --muted: #536159;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      margin:0; min-height:100vh; color:var(--ink);
-      background: radial-gradient(ellipse at 50% 35%, #fff 0%, #f5f7f3 72%, #edf1eb 100%);
-      font-family: Georgia, "Times New Roman", serif;
-      display:flex; flex-direction:column; align-items:center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(168, 195, 176, 0.25), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(168, 195, 176, 0.25), transparent 45%),
+        #eef3ef;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
     }
-    header { text-align:center; padding:22px 16px 8px; }
-    .eyebrow { font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#7c897e; }
-    h1 { margin:8px 0 0; font-weight:400; font-style:italic; font-size:clamp(25px,4vw,38px); color:#34483b; }
-    main { width:min(94vw, 760px); flex:1; display:flex; align-items:center; justify-content:center; padding:12px 0 18px; }
-    .page { display:none; width:100%; text-align:center; animation:fade .55s ease; }
-    .page.active { display:block; }
-    .art {
-      display:block; width:100%; max-height:calc(100vh - 175px);
-      object-fit:contain; margin:auto;
-      filter: drop-shadow(0 12px 24px rgba(39,54,42,.10));
+
+    /* Square Envelope Reveal (Matching right side of reference card) */
+    .envelope-overlay {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, #f6f9f6 0%, #e1eae3 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+      padding: 20px;
     }
-    #page-one .art { max-width:650px; }
-    #page-two .art { max-width:535px; }
-    .controls { display:flex; align-items:center; justify-content:center; gap:16px; padding:0 16px 24px; }
-    button {
-      border:1px solid #a9b5a9; background:rgba(255,255,255,.82); color:#34483b;
-      padding:11px 22px; border-radius:2px; font:12px Georgia,serif;
-      letter-spacing:.12em; text-transform:uppercase; cursor:pointer;
-      transition:background .2s, border-color .2s;
+
+    .envelope-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
-    button:hover { background:#e9eee8; border-color:#7d907e; }
-    button:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
-    .count { min-width:42px; color:#788579; font-size:12px; letter-spacing:.12em; }
-    footer { padding:0 16px 16px; color:#9a9f96; font-size:11px; letter-spacing:.08em; text-align:center; }
-    @keyframes fade { from {opacity:0; transform:translateY(5px)} to {opacity:1; transform:none} }
-    @media (max-width:600px) {
-      header { padding-top:15px; }
-      main { width:96vw; padding:5px 0 12px; }
-      .art { max-height:calc(100vh - 155px); }
-      #page-one .art { max-width:100%; }
-      #page-two .art { max-width:100%; }
-      .controls { padding-bottom:17px; }
+
+    .envelope-card {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 1 / 1.05;
+      background: var(--white);
+      border: 1px solid #d4dfd7;
+      box-shadow: 0 24px 60px rgba(38, 61, 48, 0.18);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 36px;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .envelope-wash {
+      position: absolute;
+      inset: 14%;
+      background: radial-gradient(circle, rgba(173, 198, 180, 0.32) 0%, rgba(255,255,255,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .envelope-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.3rem;
+      line-height: 1.1;
+      color: var(--sage-dark);
+      margin-bottom: 10px;
+      z-index: 2;
+      position: relative;
+    }
+
+    .envelope-date {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: var(--text);
+      margin-bottom: 4px;
+      z-index: 2;
+    }
+
+    .envelope-thanks {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--sage-dark);
+      margin-bottom: 22px;
+      z-index: 2;
+    }
+
+    .open-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 13px 28px;
+      background: var(--sage-dark);
+      color: var(--white);
+      border: 1px solid var(--sage-dark);
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(38, 61, 48, 0.22);
+      transition: transform 0.2s ease, background 0.2s ease;
+      z-index: 2;
+    }
+
+    .open-btn:hover {
+      background: var(--sage);
+      transform: translateY(-2px);
+    }
+
+    /* Main Invitation Card */
+    .invitation-card {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      background: var(--white);
+      border: 1px solid #d7e1d9;
+      border-radius: 10px;
+      box-shadow: 0 26px 70px rgba(38, 61, 48, 0.14);
+      padding: 58px 34px 48px;
+      text-align: center;
+      overflow: hidden;
+      margin: 24px auto;
+    }
+
+    /* Soft Watercolor Sage Washes */
+    .wash {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--sage-wash) 0%, rgba(255,255,255,0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .wash-top { width: 420px; height: 420px; top: -110px; left: 50%; transform: translateX(-50%); }
+    .wash-mid { width: 380px; height: 340px; top: 38%; right: -60px; }
+    .wash-bot { width: 400px; height: 340px; bottom: -70px; left: -60px; }
+
+    /* Floral Corners */
+    .corner {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .corner-tl { top: -8px; left: -8px; }
+    .corner-br { bottom: -8px; right: -8px; transform: rotate(180deg); }
+    .corner-tr-sm { top: -6px; right: -6px; width: 150px; height: 150px; transform: scaleX(-1); }
+
+    /* Floating Dove Top Right */
+    .dove-float {
+      position: absolute;
+      top: 18px;
+      right: 26px;
+      width: 112px;
+      height: 88px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 3;
+    }
+
+    .verse {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--sage-dark);
+      max-width: 440px;
+      margin: 14px auto 4px;
+      line-height: 1.38;
+      text-transform: uppercase;
+    }
+
+    .verse-ref {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--sage-dark);
+      margin-bottom: 22px;
+    }
+
+    .intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    /* Couple Section with Illustrated Bride & Groom Emblem */
+    .couple-grid {
+      display: grid;
+      grid-template-columns: 1fr 120px 1fr;
+      gap: 10px;
+      align-items: center;
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+
+    .person-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.3rem;
+      color: var(--sage-dark);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .parents {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .couple-emblem {
+      width: 112px;
+      height: 132px;
+      margin: 0 auto;
+    }
+
+    .date-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      letter-spacing: 0.05em;
+      margin: 6px 0 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Countdown Timer */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 4px auto 26px;
+      flex-wrap: wrap;
+    }
+
+    .cd-box {
+      background: rgba(238, 243, 239, 0.85);
+      border: 1px solid #cedbd1;
+      border-radius: 8px;
+      min-width: 68px;
+      padding: 8px 6px;
+    }
+
+    .cd-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--sage-dark);
+      display: block;
+    }
+
+    .cd-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Venue Blocks */
+    .venue-block {
+      margin: 12px auto 10px;
+    }
+
+    .connector {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin: 8px 0 4px;
+      text-transform: uppercase;
+    }
+
+    .venue-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+    }
+
+    .venue-address {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.12rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .venue-time {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--sage-dark);
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Bottom Row: QR Location Badges + Closing Message */
+    .qr-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 120px;
+      gap: 16px;
+      align-items: center;
+      max-width: 610px;
+      margin: 24px auto 18px;
+    }
+
+    .qr-card {
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.2s ease;
+    }
+
+    .qr-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .qr-frame {
+      width: 92px;
+      height: 92px;
+      border: 1.5px solid var(--sage-dark);
+      border-radius: 6px;
+      padding: 6px;
+      background: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .qr-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.54rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sage-dark);
+      line-height: 1.3;
+    }
+
+    .closing-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--sage-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+    }
+
+    .calendar-btn {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      padding: 11px 24px;
+      border-radius: 28px;
+      cursor: pointer;
+      margin: 6px auto 22px;
+      box-shadow: 0 6px 16px rgba(197, 157, 79, 0.28);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .calendar-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* RSVP Section */
+    .rsvp-box {
+      border-top: 1px solid #d7e1d9;
+      padding-top: 18px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .rsvp-heading {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--sage-dark);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .rsvp-contacts {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .rsvp-item {
+      background: rgba(238, 243, 239, 0.8);
+      border: 1px solid #cedbd1;
+      border-radius: 8px;
+      padding: 12px 16px;
+      min-width: 210px;
+    }
+
+    .rsvp-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--sage-dark);
+      margin-bottom: 4px;
+    }
+
+    .rsvp-phone {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .rsvp-links {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-pill {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--sage-dark);
+      border: 1px solid var(--sage);
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-pill:hover {
+      background: var(--sage-dark);
+      color: var(--white);
+    }
+
+    @media (max-width: 640px) {
+      .couple-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .qr-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .closing-text {
+        grid-column: 1 / -1;
+        order: -1;
+        margin-bottom: 6px;
+      }
+      .dove-float {
+        width: 82px;
+        height: 64px;
+        top: 10px;
+        right: 12px;
+      }
+      .invitation-card {
+        padding: 46px 18px 36px;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="eyebrow">Together with their families</div>
-    <h1>Shathrak &amp; Alexie</h1>
-  </header>
+  <!-- Square Envelope Reveal -->
+  <div class="envelope-overlay" id="envelopeOverlay">
+    <div class="envelope-card">
+      <div class="envelope-wash"></div>
+      <svg class="corner corner-tl" style="width:150px;height:150px;" viewBox="0 0 220 220" fill="none">
+        <path d="M12,190 C22,120 55,65 130,28 C155,16 185,12 208,10" stroke="#3c5a47" stroke-width="2" opacity="0.65"/>
+        <ellipse cx="48" cy="105" rx="20" ry="8" transform="rotate(-42 48 105)" fill="#7d9b87" opacity="0.8"/>
+        <ellipse cx="86" cy="64" rx="22" ry="9" transform="rotate(-28 86 64)" fill="#263d30" opacity="0.82"/>
+        <ellipse cx="136" cy="36" rx="18" ry="8" transform="rotate(-18 136 36)" fill="#a8bfae" opacity="0.85"/>
+        <circle cx="56" cy="54" r="28" fill="#dbe6de"/>
+        <circle cx="56" cy="54" r="18" fill="#f4f8f5"/>
+        <circle cx="56" cy="54" r="9" fill="#c7d8cc"/>
+        <circle cx="106" cy="24" r="3" fill="#c59d4f" opacity="0.85"/>
+        <circle cx="34" cy="128" r="2.5" fill="#c59d4f" opacity="0.75"/>
+      </svg>
+      <svg class="corner corner-br" style="width:150px;height:150px;" viewBox="0 0 220 220" fill="none">
+        <path d="M12,190 C22,120 55,65 130,28 C155,16 185,12 208,10" stroke="#3c5a47" stroke-width="2" opacity="0.65"/>
+        <ellipse cx="48" cy="105" rx="20" ry="8" transform="rotate(-42 48 105)" fill="#7d9b87" opacity="0.8"/>
+        <ellipse cx="86" cy="64" rx="22" ry="9" transform="rotate(-28 86 64)" fill="#263d30" opacity="0.82"/>
+        <circle cx="56" cy="54" r="26" fill="#dbe6de"/>
+        <circle cx="56" cy="54" r="16" fill="#f4f8f5"/>
+        <circle cx="106" cy="24" r="3" fill="#c59d4f" opacity="0.85"/>
+      </svg>
+      <div class="envelope-names">Shathrak<br>Alexie</div>
+      <div class="envelope-date">23.01.2027</div>
+      <div class="envelope-thanks">Thank You</div>
+      <button class="open-btn" id="openBtn" type="button">Open Invitation</button>
+    </div>
+  </div>
 
-  <main aria-live="polite">
-    <section class="page active" id="page-one" aria-label="Invitation cover">
-      <img class="art" src="assets/cover-page.jpg" alt="Botanical green and gold wedding invitation cover with Shathrak and Alexie">
-    </section>
-    <section class="page" id="page-two" aria-label="Wedding details">
-      <img class="art" src="assets/invitation-page.jpg" alt="Wedding invitation details for 23 January 2027, with ceremony at 4.00 P.M.">
-    </section>
+  <!-- Main Invitation -->
+  <main class="invitation-card">
+    <div class="wash wash-top"></div>
+    <div class="wash wash-mid"></div>
+    <div class="wash wash-bot"></div>
+
+    <!-- Botanical Floral Corners + Gold Speckles -->
+    <svg class="corner corner-tl" viewBox="0 0 220 220" fill="none">
+      <path d="M12,198 C22,124 58,64 134,26 C160,14 190,10 212,8" stroke="#3c5a47" stroke-width="2" opacity="0.65"/>
+      <ellipse cx="42" cy="122" rx="20" ry="8" transform="rotate(-46 42 122)" fill="#7d9b87" opacity="0.78"/>
+      <ellipse cx="78" cy="76" rx="24" ry="10" transform="rotate(-32 78 76)" fill="#263d30" opacity="0.82"/>
+      <ellipse cx="128" cy="40" rx="20" ry="8" transform="rotate(-20 128 40)" fill="#9cb5a4" opacity="0.85"/>
+      <ellipse cx="164" cy="24" rx="16" ry="7" transform="rotate(-12 164 24)" fill="#4e6e5a" opacity="0.75"/>
+      <circle cx="52" cy="56" r="30" fill="#dbe6de"/>
+      <circle cx="52" cy="56" r="20" fill="#f6f9f7"/>
+      <circle cx="52" cy="56" r="10" fill="#c7d8cc"/>
+      <circle cx="96" cy="108" r="16" fill="#edf3ee"/>
+      <circle cx="96" cy="108" r="8" fill="#cbdace"/>
+      <circle cx="112" cy="22" r="3" fill="#c59d4f" opacity="0.85"/>
+      <circle cx="132" cy="18" r="2" fill="#c59d4f" opacity="0.7"/>
+      <circle cx="28" cy="146" r="2.8" fill="#c59d4f" opacity="0.75"/>
+    </svg>
+
+    <svg class="corner corner-br" viewBox="0 0 220 220" fill="none">
+      <path d="M12,198 C22,124 58,64 134,26 C160,14 190,10 212,8" stroke="#3c5a47" stroke-width="2" opacity="0.65"/>
+      <ellipse cx="42" cy="122" rx="20" ry="8" transform="rotate(-46 42 122)" fill="#7d9b87" opacity="0.78"/>
+      <ellipse cx="78" cy="76" rx="24" ry="10" transform="rotate(-32 78 76)" fill="#263d30" opacity="0.82"/>
+      <ellipse cx="128" cy="40" rx="20" ry="8" transform="rotate(-20 128 40)" fill="#9cb5a4" opacity="0.85"/>
+      <circle cx="52" cy="56" r="30" fill="#dbe6de"/>
+      <circle cx="52" cy="56" r="20" fill="#f6f9f7"/>
+      <circle cx="52" cy="56" r="10" fill="#c7d8cc"/>
+      <circle cx="112" cy="22" r="3" fill="#c59d4f" opacity="0.85"/>
+      <circle cx="28" cy="146" r="2.8" fill="#c59d4f" opacity="0.75"/>
+    </svg>
+
+    <!-- White Dove with Interlocking Gold Rings -->
+    <div class="dove-float">
+      <svg viewBox="0 0 130 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 52 C38 30, 66 24, 88 34 C96 38, 106 34, 110 30 C104 42, 95 48, 84 50 C68 54, 52 66, 30 74 C36 64, 30 56, 24 52Z" fill="#eef3ef" stroke="#8aa392" stroke-width="1.3"/>
+        <path d="M48 40 C42 18, 56 8, 74 20 C68 30, 58 36, 48 40Z" fill="#ffffff" stroke="#8aa392" stroke-width="1.3"/>
+        <circle cx="96" cy="36" r="1.5" fill="#263d30"/>
+        <circle cx="92" cy="68" r="10" stroke="#c59d4f" stroke-width="2.2" fill="none"/>
+        <circle cx="104" cy="68" r="10" stroke="#c59d4f" stroke-width="2.2" fill="none"/>
+        <circle cx="16" cy="78" r="2.5" fill="#c59d4f" opacity="0.8"/>
+        <circle cx="26" cy="86" r="1.8" fill="#c59d4f" opacity="0.6"/>
+      </svg>
+    </div>
+
+    <div class="content">
+      <p class="verse">&ldquo;Therefore what God has joined together, let no one separate.&rdquo;</p>
+      <p class="verse-ref">Mark 10:9</p>
+
+      <p class="intro">With immense joy and happiness,<br>we,</p>
+
+      <!-- Couple Grid with Bride & Groom Emblem -->
+      <section class="couple-grid">
+        <div>
+          <div class="person-name">Shathrak</div>
+          <div class="parents">S/O Late Mr. Sathyaruban<br>&amp;<br>Mrs. Nesamalar</div>
+        </div>
+
+        <div class="couple-emblem">
+          <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Groom -->
+            <circle cx="42" cy="32" r="13" fill="#f3d2bd"/>
+            <path d="M29 28 C30 16, 54 16, 55 28 C51 22, 34 22, 29 28Z" fill="#2b2623"/>
+            <path d="M26 56 C26 48, 58 48, 58 56 L62 118 L46 118 L42 84 L38 118 L22 118 Z" fill="#1e3629"/>
+            <path d="M37 49 L42 64 L47 49 Z" fill="#ffffff"/>
+            <path d="M39 51 L42 54 L45 51 L45 55 L42 52 L39 55 Z" fill="#c59d4f"/>
+            <!-- Bride -->
+            <circle cx="76" cy="36" r="12" fill="#f3d2bd"/>
+            <path d="M64 34 C65 22, 88 22, 89 34 C86 44, 86 52, 88 58 L64 58 C66 50, 66 42, 64 34Z" fill="#2b2623"/>
+            <path d="M62 56 C62 49, 90 49, 90 56 L104 118 L54 118 Z" fill="#264a37"/>
+            <path d="M64 62 Q76 72 88 62" stroke="#c59d4f" stroke-width="1.5" fill="none"/>
+            <circle cx="76" cy="70" r="3" fill="#e2c98d"/>
+            <!-- Small Bouquet -->
+            <circle cx="58" cy="76" r="6" fill="#d9e6dc"/>
+            <circle cx="54" cy="74" r="3" fill="#ffffff"/>
+            <circle cx="61" cy="73" r="3" fill="#e2c98d"/>
+          </svg>
+        </div>
+
+        <div>
+          <div class="person-name">Alexie</div>
+          <div class="parents">D/O Mr. Selvam<br>&amp;<br>Mrs. Pakiyawathie</div>
+        </div>
+      </section>
+
+      <p class="intro" style="margin-bottom: 4px;">Request the honor of your presence<br>to celebrate our marriage on</p>
+
+      <div class="date-line">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#263d30" stroke-width="1.6">
+          <rect x="3" y="5" width="18" height="16" rx="2"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+          <line x1="8" y1="3" x2="8" y2="7"/>
+          <line x1="16" y1="3" x2="16" y2="7"/>
+        </svg>
+        <span>23<sup>RD</sup> JANUARY 2027</span>
+      </div>
+
+      <!-- Countdown -->
+      <div class="countdown" id="countdown">
+        <div class="cd-box"><span class="cd-num" id="cdDays">00</span><span class="cd-label">Days</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdHours">00</span><span class="cd-label">Hours</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdMins">00</span><span class="cd-label">Mins</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdSecs">00</span><span class="cd-label">Secs</span></div>
+      </div>
+
+      <!-- Ceremony -->
+      <div class="venue-block">
+        <div class="connector">AT</div>
+        <div class="venue-name">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#263d30" stroke-width="1.6">
+            <path d="M12 2v4M10 4h4M12 6l6 5v10H6V11l6-5zM10 21v-5h4v5"/>
+          </svg>
+          <span>ST. THOMAS&rsquo; CHURCH</span>
+        </div>
+        <div class="venue-address">Ginthupitiya, Colombo - 13.</div>
+        <div class="connector">AT</div>
+        <div class="venue-time">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#263d30" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"/>
+            <polyline points="12 7 12 12 15.5 14"/>
+          </svg>
+          <span>4.00 P.M.</span>
+        </div>
+      </div>
+
+      <div class="connector" style="margin: 10px 0 4px;">&amp;<br>Thereafter join us in our celebration at</div>
+
+      <!-- Reception -->
+      <div class="venue-block">
+        <div class="venue-name">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#263d30" stroke-width="1.6">
+            <path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 7V5"/>
+          </svg>
+          <span>HOTEL GREEN COURT</span>
+        </div>
+        <div class="venue-address">Galawila, Homagama.</div>
+        <div class="connector">AT</div>
+        <div class="venue-time">6.30 P.M.</div>
+      </div>
+
+      <!-- QR Code Style Location Badges + Closing Line -->
+      <div class="qr-row">
+        <a class="qr-card" href="https://www.google.com/maps/search/?api=1&query=St.+Thomas+Church+Ginthupitiya+Colombo+13" target="_blank" rel="noopener">
+          <div class="qr-frame">
+            <svg viewBox="0 0 36 36" fill="#263d30">
+              <rect x="2" y="2" width="10" height="10" fill="none" stroke="#263d30" stroke-width="2"/>
+              <rect x="5" y="5" width="4" height="4"/>
+              <rect x="24" y="2" width="10" height="10" fill="none" stroke="#263d30" stroke-width="2"/>
+              <rect x="27" y="5" width="4" height="4"/>
+              <rect x="2" y="24" width="10" height="10" fill="none" stroke="#263d30" stroke-width="2"/>
+              <rect x="5" y="27" width="4" height="4"/>
+              <rect x="15" y="4" width="3" height="3"/><rect x="18" y="8" width="3" height="3"/>
+              <rect x="14" y="14" width="4" height="4"/><rect x="20" y="14" width="3" height="3"/>
+              <rect x="26" y="16" width="3" height="3"/><rect x="30" y="20" width="4" height="4"/>
+              <rect x="16" y="22" width="4" height="3"/><rect x="22" y="26" width="4" height="4"/>
+              <rect x="28" y="28" width="4" height="4"/><rect x="14" y="29" width="3" height="4"/>
+            </svg>
+          </div>
+          <span class="qr-label">Tap / Scan for<br>Church Location</span>
+        </a>
+
+        <div class="closing-text">Your presence will make<br>our celebration truly special</div>
+
+        <a class="qr-card" href="https://www.google.com/maps/search/?api=1&query=Hotel+Green+Court+Galawila+Homagama" target="_blank" rel="noopener">
+          <div class="qr-frame">
+            <svg viewBox="0 0 36 36" fill="#263d30">
+              <rect x="2" y="2" width="10" height="10" fill="none" stroke="#263d30" stroke-width="2"/>
+              <rect x="5" y="5" width="4" height="4"/>
+              <rect x="24" y="2" width="10" height="10" fill="none" stroke="#263d30" stroke-width="2"/>
+              <rect x="27" y="5" width="4" height="4"/>
+              <rect x="2" y="24" width="10" height="10" fill="none" stroke="#263d30" stroke-width="2"/>
+              <rect x="5" y="27" width="4" height="4"/>
+              <rect x="16" y="3" width="3" height="4"/><rect x="15" y="10" width="4" height="3"/>
+              <rect x="22" y="16" width="4" height="4"/><rect x="14" y="18" width="3" height="3"/>
+              <rect x="28" y="16" width="4" height="4"/><rect x="16" y="26" width="3" height="4"/>
+              <rect x="22" y="24" width="4" height="3"/><rect x="28" y="28" width="4" height="4"/>
+              <rect x="21" y="30" width="3" height="3"/><rect x="12" y="14" width="2" height="3"/>
+            </svg>
+          </div>
+          <span class="qr-label">Tap / Scan for<br>Hotel Location</span>
+        </a>
+      </div>
+
+      <button class="calendar-btn" id="calendarBtn" type="button">Add to Calendar (.ics)</button>
+
+      <!-- RSVP -->
+      <section class="rsvp-box">
+        <div class="rsvp-heading">RSVP by 10<sup>th</sup> January 2027</div>
+        <div class="rsvp-contacts">
+          <div class="rsvp-item">
+            <div class="rsvp-name">SHATHRAK</div>
+            <div class="rsvp-phone">076-3838815</div>
+            <div class="rsvp-links">
+              <a class="btn-pill" href="tel:+94763838815">Call</a>
+              <a class="btn-pill" href="https://wa.me/94763838815?text=Hi%20Shathrak%2C%20I%20would%20love%20to%20RSVP%20for%20your%20wedding%20on%2023rd%20January%202027!" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </div>
+          <div class="rsvp-item">
+            <div class="rsvp-name">ALEXIE</div>
+            <div class="rsvp-phone">077-6476919</div>
+            <div class="rsvp-links">
+              <a class="btn-pill" href="tel:+94776476919">Call</a>
+              <a class="btn-pill" href="https://wa.me/94776476919?text=Hi%20Alexie%2C%20I%20would%20love%20to%20RSVP%20for%20your%20wedding%20on%2023rd%20January%202027!" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <nav class="controls" aria-label="Invitation pages">
-    <button id="back" type="button" disabled>Back</button>
-    <span class="count" id="count">01 / 02</span>
-    <button id="next" type="button">Open invitation</button>
-  </nav>
-  <footer>23 JANUARY 2027 · WITH LOVE</footer>
-
   <script>
-    const pages = [...document.querySelectorAll('.page')];
-    const back = document.getElementById('back');
-    const next = document.getElementById('next');
-    const count = document.getElementById('count');
-    let current = 0;
-    function showPage(index) {
-      current = Math.max(0, Math.min(pages.length - 1, index));
-      pages.forEach((page, i) => page.classList.toggle('active', i === current));
-      back.disabled = current === 0;
-      next.textContent = current === pages.length - 1 ? 'Cover' : 'Open invitation';
-      count.textContent = `0${current + 1} / 0${pages.length}`;
+    // Open Invitation Reveal
+    var openBtn = document.getElementById("openBtn");
+    var envelopeOverlay = document.getElementById("envelopeOverlay");
+    openBtn.addEventListener("click", function () {
+      envelopeOverlay.classList.add("hidden");
+    });
+
+    // Live Countdown Timer — January 23, 2027 at 4:00 PM IST (+05:30)
+    var targetDate = new Date("2027-01-23T16:00:00+05:30").getTime();
+    function updateCountdown() {
+      var now = Date.now();
+      var diff = Math.max(0, targetDate - now);
+      var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      var mins = Math.floor((diff / (1000 * 60)) % 60);
+      var secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(secs).padStart(2, "0");
     }
-    back.addEventListener('click', () => showPage(current - 1));
-    next.addEventListener('click', () => showPage(current === pages.length - 1 ? 0 : current + 1));
-    document.addEventListener('keydown', event => {
-      if (event.key === 'ArrowRight') showPage(current === pages.length - 1 ? 0 : current + 1);
-      if (event.key === 'ArrowLeft') showPage(current - 1);
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Download .ics Calendar Event (4:00 PM IST = 10:30:00Z)
+    document.getElementById("calendarBtn").addEventListener("click", function () {
+      var ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Shathrak and Alexie//Wedding Invitation//EN",
+        "BEGIN:VEVENT",
+        "UID:shathrak-alexie-wedding-20270123@wedding",
+        "DTSTAMP:20261231T160000Z",
+        "DTSTART:20270123T103000Z",
+        "DTEND:20270123T163000Z",
+        "SUMMARY:Wedding of Shathrak & Alexie",
+        "DESCRIPTION:Ceremony at St. Thomas' Church (Ginthupitiya, Colombo - 13) at 4.00 P.M., followed by reception at Hotel Green Court (Galawila, Homagama) at 6.30 P.M.",
+        "LOCATION:St. Thomas' Church, Ginthupitiya, Colombo - 13",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "shathrak-alexie-wedding.ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     });
   </script>
 </body>
