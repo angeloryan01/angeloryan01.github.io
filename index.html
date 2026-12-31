@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f6">
+  <meta name="description" content="Wedding invitation of Shathrak and Alexie — 23 January 2027.">
+  <title>Shathrak & Alexie | Wedding Invitation</title>
+  <style>
+    :root { color-scheme: light; --ink:#26352d; --sage:#e8eee8; --gold:#b69b61; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:var(--ink);
+      background: radial-gradient(ellipse at 50% 35%, #fff 0%, #f5f7f3 72%, #edf1eb 100%);
+      font-family: Georgia, "Times New Roman", serif;
+      display:flex; flex-direction:column; align-items:center;
+    }
+    header { text-align:center; padding:22px 16px 8px; }
+    .eyebrow { font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#7c897e; }
+    h1 { margin:8px 0 0; font-weight:400; font-style:italic; font-size:clamp(25px,4vw,38px); color:#34483b; }
+    main { width:min(94vw, 760px); flex:1; display:flex; align-items:center; justify-content:center; padding:12px 0 18px; }
+    .page { display:none; width:100%; text-align:center; animation:fade .55s ease; }
+    .page.active { display:block; }
+    .art {
+      display:block; width:100%; max-height:calc(100vh - 175px);
+      object-fit:contain; margin:auto;
+      filter: drop-shadow(0 12px 24px rgba(39,54,42,.10));
+    }
+    #page-one .art { max-width:650px; }
+    #page-two .art { max-width:535px; }
+    .controls { display:flex; align-items:center; justify-content:center; gap:16px; padding:0 16px 24px; }
+    button {
+      border:1px solid #a9b5a9; background:rgba(255,255,255,.82); color:#34483b;
+      padding:11px 22px; border-radius:2px; font:12px Georgia,serif;
+      letter-spacing:.12em; text-transform:uppercase; cursor:pointer;
+      transition:background .2s, border-color .2s;
+    }
+    button:hover { background:#e9eee8; border-color:#7d907e; }
+    button:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+    .count { min-width:42px; color:#788579; font-size:12px; letter-spacing:.12em; }
+    footer { padding:0 16px 16px; color:#9a9f96; font-size:11px; letter-spacing:.08em; text-align:center; }
+    @keyframes fade { from {opacity:0; transform:translateY(5px)} to {opacity:1; transform:none} }
+    @media (max-width:600px) {
+      header { padding-top:15px; }
+      main { width:96vw; padding:5px 0 12px; }
+      .art { max-height:calc(100vh - 155px); }
+      #page-one .art { max-width:100%; }
+      #page-two .art { max-width:100%; }
+      .controls { padding-bottom:17px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Together with their families</div>
+    <h1>Shathrak &amp; Alexie</h1>
+  </header>
+
+  <main aria-live="polite">
+    <section class="page active" id="page-one" aria-label="Invitation cover">
+      <img class="art" src="assets/cover-page.jpg" alt="Botanical green and gold wedding invitation cover with Shathrak and Alexie">
+    </section>
+    <section class="page" id="page-two" aria-label="Wedding details">
+      <img class="art" src="assets/invitation-page.jpg" alt="Wedding invitation details for 23 January 2027, with ceremony at 4.00 P.M.">
+    </section>
+  </main>
+
+  <nav class="controls" aria-label="Invitation pages">
+    <button id="back" type="button" disabled>Back</button>
+    <span class="count" id="count">01 / 02</span>
+    <button id="next" type="button">Open invitation</button>
+  </nav>
+  <footer>23 JANUARY 2027 · WITH LOVE</footer>
+
+  <script>
+    const pages = [...document.querySelectorAll('.page')];
+    const back = document.getElementById('back');
+    const next = document.getElementById('next');
+    const count = document.getElementById('count');
+    let current = 0;
+    function showPage(index) {
+      current = Math.max(0, Math.min(pages.length - 1, index));
+      pages.forEach((page, i) => page.classList.toggle('active', i === current));
+      back.disabled = current === 0;
+      next.textContent = current === pages.length - 1 ? 'Cover' : 'Open invitation';
+      count.textContent = `0${current + 1} / 0${pages.length}`;
+    }
+    back.addEventListener('click', () => showPage(current - 1));
+    next.addEventListener('click', () => showPage(current === pages.length - 1 ? 0 : current + 1));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight') showPage(current === pages.length - 1 ? 0 : current + 1);
+      if (event.key === 'ArrowLeft') showPage(current - 1);
+    });
+  </script>
+</body>
+</html>
